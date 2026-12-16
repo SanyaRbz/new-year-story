@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодний сказ | полёт Котофея</title>
+<meta name="description" content="Новогодний сказ. Полёт Котофея — история о котёнке Котофее, который погнался за солнечной мышкой.">
+<style>
+  :root{
+    --bg:#f4ecdd;
+    --paper:#fffdf7;
+    --ink:#17376f;
+    --ink-soft:#4a6ea8;
+    --line:#cbb999;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+
+  body{
+    margin:0;
+    padding:32px 16px 56px;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(circle at 18% 8%, #fdf8ee 0%, rgba(253,248,238,0) 42%),
+      radial-gradient(circle at 82% 92%, #fbf3e3 0%, rgba(251,243,227,0) 48%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;
+    font-size:17px;
+    line-height:1.78;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  ::selection{ background:#cfe0fb; color:#0e2550; }
+
+  /* ---------- зимний снег на фоне ---------- */
+  .snow{
+    position:fixed; inset:0; overflow:hidden;
+    pointer-events:none; z-index:0;
+  }
+  .flake{
+    position:absolute; top:-12vh;
+    color:#a8bddf; opacity:.6;
+    animation:fall linear infinite;
+  }
+  .flake:nth-child(1){ left:5%;  font-size:12px; animation-duration:17s; animation-delay:-2s; }
+  .flake:nth-child(2){ left:16%; font-size:16px; animation-duration:22s; animation-delay:-9s; }
+  .flake:nth-child(3){ left:28%; font-size:10px; animation-duration:14s; animation-delay:-4s; }
+  .flake:nth-child(4){ left:41%; font-size:14px; animation-duration:24s; animation-delay:-13s; }
+  .flake:nth-child(5){ left:55%; font-size:11px; animation-duration:19s; animation-delay:-6s; }
+  .flake:nth-child(6){ left:67%; font-size:15px; animation-duration:26s; animation-delay:-16s; }
+  .flake:nth-child(7){ left:79%; font-size:12px; animation-duration:20s; animation-delay:-8s; }
+  .flake:nth-child(8){ left:90%; font-size:13px; animation-duration:23s; animation-delay:-19s; }
+  @keyframes fall{
+    0%   { transform:translate3d(0,-12vh,0) rotate(0deg); }
+    100% { transform:translate3d(24px,112vh,0) rotate(360deg); }
+  }
+
+  /* ---------- карточка книги ---------- */
+  .page{
+    position:relative; z-index:1;
+    max-width:780px;
+    margin:0 auto;
+    padding:46px 52px 34px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    box-shadow:
+      0 0 0 4px var(--paper),
+      0 0 0 5px #d8c8ac,
+      0 12px 30px rgba(90,70,40,.13);
+  }
+
+  /* ---------- шапка ---------- */
+  .site-header{ text-align:center; }
+
+  h1{
+    margin:0 0 .12em;
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:normal;
+    font-size:clamp(1.9rem, 6vw, 2.75rem);
+    letter-spacing:.05em;
+    color:#1c3f86;
+    text-shadow:1px 1px 0 #fff, 2px 2px 0 rgba(28,63,134,.09);
+  }
+
+  .subtitle{
+    margin:0;
+    font-size:clamp(.95rem, 2.4vw, 1.08rem);
+    letter-spacing:.3em;
+    color:var(--ink-soft);
+  }
+
+  .rule{
+    position:relative;
+    max-width:340px;
+    height:1px;
+    margin:28px auto 34px;
+    background:linear-gradient(90deg, transparent, var(--line) 15%, var(--line) 85%, transparent);
+  }
+  .rule::after{
+    content:"❄";
+    position:absolute; left:50%; top:50%;
+    transform:translate(-50%,-50%);
+    padding:0 12px;
+    background:var(--paper);
+    color:#9bb2d8;
+    font-size:14px;
+    line-height:1;
+  }
+
+  /* ---------- текст ---------- */
+  article p{
+    margin:0 0 1.05em;
+    text-indent:1.6em;
+    color:var(--ink);
+  }
+  article p:last-child{ margin-bottom:0; }
+
+  /* ---------- подвал ---------- */
+  footer{
+    margin-top:44px;
+    padding-top:18px;
+    border-top:1px dotted var(--line);
+    text-align:center;
+    font-size:.86rem;
+    letter-spacing:.06em;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- мобильные ---------- */
+  @media (max-width:620px){
+    body{ padding:14px 10px 34px; font-size:16px; }
+    .page{
+      padding:30px 22px 24px;
+      box-shadow:
+        0 0 0 3px var(--paper),
+        0 0 0 4px #d8c8ac,
+        0 6px 18px rgba(90,70,40,.12);
+    }
+    .subtitle{ letter-spacing:.2em; }
+    .rule{ margin:22px auto 26px; }
+    article p{ text-indent:1.2em; }
+  }
+</style>
+</head>
+<body>
+
+<div class="snow" aria-hidden="true">
+  <span class="flake">❄</span>
+  <span class="flake">❄</span>
+  <span class="flake">❄</span>
+  <span class="flake">❄</span>
+  <span class="flake">❄</span>
+  <span class="flake">❄</span>
+  <span class="flake">❄</span>
+  <span class="flake">❄</span>
+</div>
+
+<div class="page">
+
+  <header class="site-header">
+    <h1>Новогодний сказ</h1>
+    <p class="subtitle">полёт Котофея</p>
+    <div class="rule" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <article>
+
+      <p>Жил-был на свете котя Котофей. Жил себе в лесу, с мамой кошкой. И жизнь была его простой, беспристрастной. Гулял он себе по хрустящему снегу. Ловил лапками снежинки. Царапал ели когтями. Гонялся за своим хвостиком. Гулял и радовался жизни. И счастливо было ему. И жил он так сколько себя помнил.</p>
+
+      <p>Но вот однажды они с мамой-кошкой как всегда пошли в лес. В тот день Котофей был особо на веселе. И зашли они в самую глубокую чащу. Котя веселился и радостно мяукал. Не слушая своей мамы, котя быстро побежал. Он немного отбежал и увидел свечение вдали. И рванул он на него, что снег из под лапок вылетал. Чем, казалось бы, ближе был котя, тем дальше было свечение. И всё усерднее и быстрее бежал он на него. И позади раздавалось чьё-то мяуканье.</p>
+
+
+      <p>Котя бежал так долгое время, свечение становилось всё ближе и ближе. Наконец, почти добежав до него, мяукнул он со всей силы и упал. И перестал убегать свет.</p>
+
+      <p>Отдышавшись, котя встал и выглянул на поляну. Там увидел он мышку. Да не простую - солнечную. О ней ему рассказывала ещё бабушка, когда котя был совсем маленьким. Мышка эта раз в год, под самый его конец, спускается с самого солнышка, что-бы собрать плоды старого года и посеять новый. Она пролетает над лесами и морями, прокрадывается в каждую норку, собирая старый год и мимолётно улетает дальше. И тот кот, что поймает мышку, сможет воплотить любое своё желание.</p>
+
+      <p>Котофей замер. Мышка замерла. Посмотрела на Котофея, облетая его со всех сторон, да тихо шепнула ему на ушко: «Лети». Её голос был таким нежным, благородным и... заколдованным.</p>
+
+      <p>Котя почувствовал что-то в себе. Необычаемая лёгкость разошлась по нему. Будто может взмыть в воздух. Он собрал все свои кошачьи силы воедино и... в порыве оторвался от земли!</p>
+
+      <p>И полетели котя с мышкой по лесу, просачивались они между лапами могучих елей, огибали верхушки сосен-великанов. Лапками котя будто шёл, нет, проплывал белые облака, растворяясь в них и вылетая вновь и вновь.</p>
+
+      <p>И долетели они до большой горы. Собрав всё, перед тем, как улететь обратно, мышка легла набраться сил на верхушку самой высокой горы, что когда-либо видел котя.</p>
+
+      <p>Но вспомнил Котофей, что он может схватить, поймать мышку. И тогда воплотятся все его, даже самые сокровенные желания. Котик задумался. А чего-бы он желал? Ведь всё у него было прекрасно. Подумав, вспомнил он дом. Вспомнил вкусную еду, уютную норку. Всё у него есть. И казалось бы, ничего не мешает ему отправиться ввысь. Но что-то, какая-та самая важная мысль так кружилась, так вертелась на уму, что что-то важное ему в мире есть. «Наверное, это мой пушистый хвостик» — успокоил себя котя. И лёг с мышкой. И свернулся калачиком рядом. Но не мог заснуть.</p>
+
+      <p>Через несколько минут мышь резко вскочила и устремилась вверх. Котя не понимал, в чём дело, но последовал за ней. Она летела так быстро, отдаляясь от земли, что Котофей не догонял. Он спотыкался о звёзды, что сияют ночами на небе, роняя их в самый низ. Наконец, взлетев так высоко котик покачнулся. Мышь окликнула побирающегося кота. И погнался он за ней к небесам. И исчез.</p>
+
+      <p>После того, целую неделю над лесом царил нескончаемый день. И полгода — безвёздная ночь.</p>
+
+      <p>И не видела больше котю мама-кошка. И никто больше его не видал.</p>
+
+    </article>
+  </main>
+
+  <footer>За авторством ©Teemley, 2026-27</footer>
+
+</div>
+
+</body>
+</html>
